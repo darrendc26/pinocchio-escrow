@@ -8,7 +8,6 @@ pub mod state;
 pub use state::*;
 pub mod errors;
 pub use errors::*;
-use crate::instructions::make::*;
  
 // 22222222222222222222222222222222222222222222
 pub const ID: Pubkey = [
@@ -25,7 +24,7 @@ fn process_instruction(
 ) -> ProgramResult {
     match instruction_data.split_first() {
         Some((Make::DISCRIMINATOR, data)) => Make::try_from((data, accounts))?.process(),
-        // Some((Take::DISCRIMINATOR, _)) => Take::try_from(accounts)?.process(),
+        Some((Take::DISCRIMINATOR, _)) => Take::try_from(accounts)?.process(),
         // Some((Refund::DISCRIMINATOR, _)) => Refund::try_from(accounts)?.process(),
         _ => Err(ProgramError::InvalidInstructionData)
     }

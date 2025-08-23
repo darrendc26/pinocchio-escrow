@@ -99,7 +99,6 @@ impl AccountCheck for TokenAccountInterface {
         Ok(())
     }
 }
-
 pub trait AssociatedTokenAccountInit {
     fn init(account: &AccountInfo, mint: &AccountInfo, payer: &AccountInfo, owner: &AccountInfo, system_program: &AccountInfo, token_program: &AccountInfo) -> ProgramResult;
     fn init_if_needed(account: &AccountInfo, mint: &AccountInfo, payer: &AccountInfo, owner: &AccountInfo, system_program: &AccountInfo, token_program: &AccountInfo) -> ProgramResult;

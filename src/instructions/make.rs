@@ -4,7 +4,7 @@ use pinocchio::{
 };
 use pinocchio::ProgramResult;
 use pinocchio::instruction::Seed;
-use pinocchio_system::instructions::Transfer;
+use pinocchio_token::instructions::Transfer;
 use crate::state::Escrow;
 use crate::instructions::helpers::{ProgramAccount, ProgramAccountInit, MintInterface, SignerAccount, AssociatedTokenAccount, AssociatedTokenAccountCheck, AccountCheck};
 use crate::instructions::helpers::AssociatedTokenAccountInit;
@@ -147,7 +147,9 @@ impl <'a> Make<'a> {
         Transfer {
             from: self.accounts.maker_ata_a,
             to: self.accounts.vault,
-           lamports: self.instruction_data.amount,
+            authority: self.accounts.maker,
+            amount: self.instruction_data.amount,
+           
         }.invoke()?;
 
         Ok(())
