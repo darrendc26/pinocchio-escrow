@@ -107,11 +107,9 @@ impl<'a> Take<'a> {
             return Err(ProgramError::InvalidAccountOwner);
         }
         
-        // Extract the values we need, not references
         (escrow.receive, escrow.seed, escrow.bump)
-    }; // `data` is dropped here, releasing the borrow
+    };
 
-    // Create the seeds outside the scope using the extracted values
     let seed_binding = seed_value.to_le_bytes();
     let bump_binding = bump_value;
     let escrow_seeds = [
@@ -122,11 +120,10 @@ impl<'a> Take<'a> {
     ];
     let signer = Signer::from(&escrow_seeds);
 
-    // Get the amount from vault and immediately release the borrow
     let amount = {
         let vault_token_account = TokenAccount::from_account_info(self.accounts.vault)?;
         vault_token_account.amount()
-    }; // vault_token_account is dropped here, releasing the borrow
+    }; 
     
     // Transfer from the Vault to the Taker
     {
